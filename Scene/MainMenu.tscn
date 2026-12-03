@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://drkaf65t5dg42"]
+
+[ext_resource type="Script" uid="uid://diogpnw6nc1vc" path="res://Scripts/main_menu.gd" id="1_rrxvj"]
+[ext_resource type="FontFile" uid="uid://b5130lrgirtnd" path="res://Regan-YqoVa.ttf" id="2_c6fb4"]
+[ext_resource type="AudioStream" uid="uid://b0r2lp0c2hj2q" path="res://SFX/Select.wav" id="3_d4yab"]
+[ext_resource type="AudioStream" uid="uid://jrek4bqlonom" path="res://SFX/Hover.wav" id="4_o3nbu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6o0c3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3p41"]
+bg_color = Color(0.16350216, 0.16350219, 0.16350216, 0.70980394)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6nqpc"]
+bg_color = Color(0.37254903, 0.37254903, 0.37254903, 0.7294118)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c6fb4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5dsb"]
+bg_color = Color(0.16470589, 0.16470589, 0.16470589, 0.70980394)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w8uw7"]
+bg_color = Color(0.37254903, 0.37254903, 0.37254903, 0.7294118)
+
+[node name="MainMenu" type="Control" unique_id=1417409092]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rrxvj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1118914298]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="." unique_id=1370814559]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -207.0
+offset_top = 112.0
+offset_right = 208.0
+offset_bottom = 241.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("2_c6fb4")
+theme_override_font_sizes/font_size = 128
+text = "DASH"
+
+[node name="PlayButton" type="Button" parent="." unique_id=1112500268]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -17.5
+offset_right = 200.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_6o0c3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v3p41")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6nqpc")
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1309941337]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 57.0
+offset_right = 200.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(0, 16.075)
+theme_override_styles/normal = SubResource("StyleBoxFlat_c6fb4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y5dsb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w8uw7")
+text = "Quit
+"
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="." unique_id=1148072913]
+stream = ExtResource("3_d4yab")
+
+[node name="HoverSound" type="AudioStreamPlayer2D" parent="." unique_id=1265654983]
+stream = ExtResource("4_o3nbu")
+
+[connection signal="mouse_entered" from="PlayButton" to="." method="_on_play_button_mouse_entered"]
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="mouse_entered" from="QuitButton" to="." method="_on_quit_button_mouse_entered"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

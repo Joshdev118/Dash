@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://sg4oo57xhtb8"]
+
+[ext_resource type="PackedScene" uid="uid://duldd4vwmcae7" path="res://Scene/Parallax2D.tscn" id="1_hpk84"]
+
+[node name="Level2" type="Node2D" unique_id=1070044613]
+
+[node name="Parallax2D" parent="." unique_id=777376127 instance=ExtResource("1_hpk84")]
+scale = Vector2(4, 4)

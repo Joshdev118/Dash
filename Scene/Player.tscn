@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://80kl10p8d3vr" path="res://Scripts/player.gd" id="1_5ncpa"]
+[ext_resource type="Texture2D" uid="uid://b73gyaietke2n" path="res://Player/costume4.png" id="2_wi0c6"]
+[ext_resource type="Texture2D" uid="uid://ci7wsyuq7su05" path="res://Player/throw_1.png" id="3_7dww1"]
+[ext_resource type="Texture2D" uid="uid://b8idahwdyl7xt" path="res://Player/costume101.png" id="3_hp6x6"]
+[ext_resource type="AudioStream" uid="uid://c6j2bjct1lcyd" path="res://SFX/Jump sound.wav" id="4_3tkgg"]
+[ext_resource type="Texture2D" uid="uid://dmxcvj2w30qgt" path="res://Player/throw_2.png" id="4_inyuv"]
+[ext_resource type="Texture2D" uid="uid://j8hyd6t7b8lq" path="res://Player/throw_3.png" id="5_6q824"]
+[ext_resource type="AudioStream" uid="uid://cpv1s64s5l2uo" path="res://SFX/Dash.wav" id="5_g1hv4"]
+[ext_resource type="Script" uid="uid://dmplrgj3i0kxu" path="res://Scripts/anchor.gd" id="5_l6ohk"]
+[ext_resource type="Texture2D" uid="uid://dr8fd5orgtppd" path="res://anchor.png" id="6_oudfo"]
+[ext_resource type="AudioStream" uid="uid://dc41lhodcd72f" path="res://SFX/teleport soundwave (1).wav" id="7_d6rpx"]
+[ext_resource type="Script" uid="uid://cbb64livj5ily" path="res://Scene/Player_Animation.gd" id="7_inyuv"]
+[ext_resource type="FontFile" uid="uid://b5130lrgirtnd" path="res://Regan-YqoVa.ttf" id="8_r3kul"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(58, 48)
+
+[sub_resource type="Animation" id="Animation_c7h21"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_eol6p"]
+resource_name = "throw"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.13333334, 0.26666668, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.17453292, 0.08726646, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.13333334, 0.2, 0.26666668, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q3xbo"]
+_data = {
+&"RESET": SubResource("Animation_c7h21"),
+&"throw": SubResource("Animation_eol6p")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hp6x6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("3_hp6x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7dww1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_inyuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6q824")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hp6x6")
+}],
+"loop": 1,
+"name": &"throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wi0c6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hp6x6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b1lj4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_oudfo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node" type="Node" unique_id=915361086]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1162494109]
+position = Vector2(0, 276)
+script = ExtResource("1_5ncpa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=444072839]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=239390891]
+libraries/ = SubResource("AnimationLibrary_q3xbo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2067893064]
+z_index = 3
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_13qdw")
+script = ExtResource("7_inyuv")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1231740149]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 3.5
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="Player" unique_id=1627534961]
+stream = ExtResource("4_3tkgg")
+
+[node name="DashSound" type="AudioStreamPlayer2D" parent="Player" unique_id=499146746]
+stream = ExtResource("5_g1hv4")
+volume_db = 5.0
+
+[node name="DashTimer" type="Timer" parent="Player" unique_id=271585313]
+wait_time = 1.5
+one_shot = true
+
+[node name="Teleport" type="Node2D" parent="Player" unique_id=1091219498]
+top_level = true
+script = ExtResource("5_l6ohk")
+
+[node name="TetherLine" type="Line2D" parent="Player/Teleport" unique_id=1936815335]
+top_level = true
+z_index = 1
+width = 5.0
+default_color = Color(0.63301855, 0.8772457, 0.9007801, 1)
+
+[node name="Anchor" type="AnimatedSprite2D" parent="Player/Teleport" unique_id=24221368]
+top_level = true
+z_index = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_b1lj4")
+
+[node name="TeleportSound" type="AudioStreamPlayer2D" parent="Player/Teleport" unique_id=596833181]
+stream = ExtResource("7_d6rpx")
+
+[node name="AnchorTimer" type="Timer" parent="Player/Teleport" unique_id=18891035]
+wait_time = 1.5
+one_shot = true
+
+[node name="Label" type="Label" parent="." unique_id=1200703773]
+visible = false
+z_index = 2
+offset_left = 164.0
+offset_top = 303.0
+offset_right = 431.0
+offset_bottom = 378.0
+text = "WASD to move 
+E or right click to spawn the thingy
+E or right click again to teleport "
+
+[node name="Label2" type="Label" parent="." unique_id=155323474]
+z_index = 2
+offset_left = 1076.0
+offset_top = 95.0
+offset_right = 1699.0
+offset_bottom = 170.0
+text = "Place a teleporter above
+While jumping in mid air, teleport  again to 
+gain extra momentum to reach here ↓"
+
+[node name="Label3" type="Label" parent="." unique_id=718241404]
+z_index = 2
+offset_left = 2280.0
+offset_top = 359.0
+offset_right = 2752.0
+offset_bottom = 408.0
+text = "Same goes to here....place a teleporter as far as you can
+then do a forward jump and teleport again to launch forward"
+
+[node name="Label4" type="Label" parent="." unique_id=1957111132]
+z_index = 2
+offset_left = 1275.0
+offset_top = -1598.0
+offset_right = 1349.0
+offset_bottom = -1532.0
+theme_override_font_sizes/font_size = 32
+text = "GG"
+
+[node name="Label5" type="Label" parent="." unique_id=1520284241]
+z_index = 2
+offset_left = 3314.0
+offset_top = -1193.0
+offset_right = 3529.0
+offset_bottom = -1127.0
+theme_override_font_sizes/font_size = 16
+text = "don't fall here"
+
+[node name="Label6" type="Label" parent="." unique_id=1260486851]
+z_index = 2
+offset_left = 134.0
+offset_top = 194.0
+offset_right = 549.0
+offset_bottom = 323.0
+theme_override_fonts/font = ExtResource("8_r3kul")
+theme_override_font_sizes/font_size = 128
+text = "DASH"
