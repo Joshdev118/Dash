@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneTransition="*uid://r6x7acqth0n0"
+GameManager="*uid://bk0fqw3wjxtcf"
+MusicManager="*uid://brfmiemrync5l"
 
 [display]
 

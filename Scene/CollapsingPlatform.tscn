@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d0updjnbbpk8y"]
+
+[ext_resource type="Texture2D" uid="uid://630wmfmc1bqh" path="res://Collapse_platform.png" id="1_d6od6"]
+[ext_resource type="Script" uid="uid://cu7viyulow7n0" path="res://Scene/collapsing_platform.gd" id="1_o44p7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(128, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(134, 71)
+
+[node name="CollapsingPlatform" type="AnimatableBody2D" unique_id=370744046]
+script = ExtResource("1_o44p7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1332126842]
+shape = SubResource("RectangleShape2D_xrivr")
+debug_color = Color(0, 0.59607846, 0.7019608, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=792477539]
+scale = Vector2(4, 4)
+texture = ExtResource("1_d6od6")
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=1286395320]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1355181434]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_13qdw")
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var SPEED = 850.0
+@export var SPEED = 800.0
 @export var JUMP_VELOCITY = -700.0
 @export var direction = 0
 @export var gravity = 2500.0
@@ -28,9 +28,9 @@ var anchor_spawned: bool = false
 @onready var dashTimer = $DashTimer
 
 	
-#func _ready() -> void:
-	#tether_line.visible = false
-	#anchor.visible = false
+func _ready() -> void:
+	respawn()
+	
 
 func _process(delta: float) -> void:
 	for i in get_slide_collision_count():
@@ -110,9 +110,13 @@ func update_animation():
 		anim.play("default")
 	
 func respawn() -> void:
-	global_position = Vector2(0, 275)
+	if GameManager.has_checkpoint:
+		global_position = GameManager.last_checkpoint_pos
+	else:
+		if GameManager.level == 1:
+			global_position = GameManager.level1_spawn
+		else:
+			global_position = GameManager.level2_spawn
+		
+	velocity = Vector2.ZERO
 	anchor_script.remove_anchor()
-	
-	
-	
-	

@@ -11,8 +11,7 @@
 [ext_resource type="Script" uid="uid://dmplrgj3i0kxu" path="res://Scripts/anchor.gd" id="5_l6ohk"]
 [ext_resource type="Texture2D" uid="uid://dr8fd5orgtppd" path="res://anchor.png" id="6_oudfo"]
 [ext_resource type="AudioStream" uid="uid://dc41lhodcd72f" path="res://SFX/teleport soundwave (1).wav" id="7_d6rpx"]
-[ext_resource type="Script" uid="uid://cbb64livj5ily" path="res://Scene/Player_Animation.gd" id="7_inyuv"]
-[ext_resource type="FontFile" uid="uid://b5130lrgirtnd" path="res://Regan-YqoVa.ttf" id="8_r3kul"]
+[ext_resource type="Script" uid="uid://cbb64livj5ily" path="res://Scripts/Player_Animation.gd" id="7_inyuv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(58, 48)
@@ -131,9 +130,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Node" type="Node" unique_id=915361086]
+[node name="Node" type="Node" unique_id=915361086 groups=["player"]]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1162494109]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1162494109 groups=["player"]]
 position = Vector2(0, 276)
 script = ExtResource("1_5ncpa")
 
@@ -156,10 +155,11 @@ position_smoothing_speed = 3.5
 
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="Player" unique_id=1627534961]
 stream = ExtResource("4_3tkgg")
+volume_db = 6.0
 
 [node name="DashSound" type="AudioStreamPlayer2D" parent="Player" unique_id=499146746]
 stream = ExtResource("5_g1hv4")
-volume_db = 5.0
+volume_db = 18.0
 
 [node name="DashTimer" type="Timer" parent="Player" unique_id=271585313]
 wait_time = 1.5
@@ -181,67 +181,11 @@ z_index = 1
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_b1lj4")
 
+[node name="RayCast2D" type="RayCast2D" parent="Player/Teleport/Anchor" unique_id=1312977314]
+
 [node name="TeleportSound" type="AudioStreamPlayer2D" parent="Player/Teleport" unique_id=596833181]
 stream = ExtResource("7_d6rpx")
+volume_db = 12.0
 
 [node name="AnchorTimer" type="Timer" parent="Player/Teleport" unique_id=18891035]
-wait_time = 1.5
 one_shot = true
-
-[node name="Label" type="Label" parent="." unique_id=1200703773]
-visible = false
-z_index = 2
-offset_left = 164.0
-offset_top = 303.0
-offset_right = 431.0
-offset_bottom = 378.0
-text = "WASD to move 
-E or right click to spawn the thingy
-E or right click again to teleport "
-
-[node name="Label2" type="Label" parent="." unique_id=155323474]
-z_index = 2
-offset_left = 1076.0
-offset_top = 95.0
-offset_right = 1699.0
-offset_bottom = 170.0
-text = "Place a teleporter above
-While jumping in mid air, teleport  again to 
-gain extra momentum to reach here ↓"
-
-[node name="Label3" type="Label" parent="." unique_id=718241404]
-z_index = 2
-offset_left = 2280.0
-offset_top = 359.0
-offset_right = 2752.0
-offset_bottom = 408.0
-text = "Same goes to here....place a teleporter as far as you can
-then do a forward jump and teleport again to launch forward"
-
-[node name="Label4" type="Label" parent="." unique_id=1957111132]
-z_index = 2
-offset_left = 1275.0
-offset_top = -1598.0
-offset_right = 1349.0
-offset_bottom = -1532.0
-theme_override_font_sizes/font_size = 32
-text = "GG"
-
-[node name="Label5" type="Label" parent="." unique_id=1520284241]
-z_index = 2
-offset_left = 3314.0
-offset_top = -1193.0
-offset_right = 3529.0
-offset_bottom = -1127.0
-theme_override_font_sizes/font_size = 16
-text = "don't fall here"
-
-[node name="Label6" type="Label" parent="." unique_id=1260486851]
-z_index = 2
-offset_left = 134.0
-offset_top = 194.0
-offset_right = 549.0
-offset_bottom = 323.0
-theme_override_fonts/font = ExtResource("8_r3kul")
-theme_override_font_sizes/font_size = 128
-text = "DASH"

@@ -33,6 +33,15 @@ func _process(delta: float) -> void:
 			player_anim.rotate_player()
 			teleport_sound.play()
 	
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(player.global_position, target_position)
+	query.exclude = [player.get_rid()] # Prevent hitting the player itself
+
+	var result = space_state.intersect_ray(query)
+	if result:
+		# Stop at the wall instead of going through it
+		target_position = result.position
+	
 	# lerp the anchor towards mouse direction
 	if anchor_spawned:
 		anchor.global_position = anchor.global_position.lerp(target_position, follow_speed * delta)
@@ -70,9 +79,7 @@ func start_teleport() -> void:
 	var move_dir := Vector2.ZERO
 	
 	if player.velocity.length_squared() > 1.0:
-		print(player.velocity)
 		move_dir = player.velocity.normalized()
-		print(move_dir)
 	else:
 		player.velocity = Vector2.ZERO
 		move_dir = Vector2.ZERO
@@ -84,7 +91,7 @@ func start_teleport() -> void:
 	player.velocity = move_dir * boosted_speed
 	
 	#player.velocity.y = -1300 if move_dir.x != 0 and move_dir.y != 0 else -1000 
-	player.velocity.y = -1000
+	player.velocity.y = -1000 if move_dir != Vector2.ZERO else 0
 	lock_movement()
 	
 func remove_anchor() -> void:
